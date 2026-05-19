@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>덕원중학교 3학년 영어듣기 고난도 오답 클리닉 학습지</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (SVG 기반 대체용으로 안전하게 인라인 구현) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', 'Outfit', sans-serif;
+        }
+
+        /* 인쇄 최적화 스타일 */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+                font-size: 12px;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-layout {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+            .print-page-break {
+                page-break-after: always;
+            }
+            /* 인쇄 시 인풋 상자를 빈칸 선으로 대체 */
+            .blank-input {
+                border-bottom: 1px solid black !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                width: 120px !important;
+                display: inline-block !important;
+                height: 18px !important;
+            }
+            .blank-input::placeholder {
+                color: transparent !important;
+            }
+            /* 인쇄 시 단어 가림 해제 */
+            .word-meaning {
+                color: black !important;
+                border-bottom: none !important;
+                background: transparent !important;
+            }
+        }
+
+        /* 단어 가리기 토글 애니메이션 */
+        .blur-text {
+            filter: blur(4px);
+            transition: filter 0.2s ease;
+            cursor: pointer;
+        }
+        .blur-text:hover {
+            filter: blur(2px);
+        }
+        .reveal-text {
+            filter: none !important;
+            background-color: rgba(239, 246, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- Top Navigation (Screen Only) -->
+    <header class="no-print sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200 z-50 px-6 py-4 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1.5 rounded-full shadow-md shadow-blue-500/20">덕원중학교</span>
+                <h1 class="text-xl font-bold text-slate-900">3학년 1학기 영어듣기 오답 클리닉</h1>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+                <div class="flex items-center gap-2 bg-slate-100 rounded-lg p-1.5 text-xs text-slate-600 font-semibold">
+                    <span>속도 조절:</span>
+                    <button onclick="changeSpeed(0.8)" class="speed-btn px-2 py-1 rounded hover:bg-white">0.8x</button>
+                    <button onclick="changeSpeed(1.0)" class="speed-btn px-2 py-1 rounded bg-white shadow-sm text-blue-600">1.0x</button>
+                    <button onclick="changeSpeed(1.2)" class="speed-btn px-2 py-1 rounded hover:bg-white">1.2x</button>
+                </div>
+                <button onclick="checkAllAnswers()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-4 py-2 rounded-lg shadow-md transition-all">
+                    정답 확인
+                </button>
+                <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-4 py-2 rounded-lg shadow-md transition-all flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+                    인쇄용지 출력
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-8 print-layout">
+        
+        <!-- 수행평가 기본 정보 테이블 (인쇄 & 화면 공통) -->
+        <div class="bg-white border-2 border-slate-900 p-6 rounded-xl shadow-sm mb-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-black tracking-tight text-slate-900">2026학년도 영어듣기 수행평가 고난도 문항 분석 학습지</h2>
+                <p class="text-sm text-slate-500 mt-1">덕원중학교 3학년 1학기 제 1회 영어듣기 오답 문항 집중 마스터</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-slate-300 pt-4 text-center">
+                <div class="flex flex-col border-r border-slate-200">
+                    <span class="text-xs text-slate-400 font-bold uppercase">학년</span>
+                    <input type="text" value="3" class="text-center font-bold text-slate-800 border-none focus:ring-0 bg-transparent text-lg" placeholder="학년">
+                </div>
+                <div class="flex flex-col border-r border-slate-200">
+                    <span class="text-xs text-slate-400 font-bold">반</span>
+                    <input type="text" class="text-center font-bold text-slate-800 border-none focus:ring-0 bg-transparent text-lg focus:placeholder-transparent" placeholder="     반">
+                </div>
+                <div class="flex flex-col border-r border-slate-200">
+                    <span class="text-xs text-slate-400 font-bold">번호</span>
+                    <input type="text" class="text-center font-bold text-slate-800 border-none focus:ring-0 bg-transparent text-lg focus:placeholder-transparent" placeholder="     번">
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-slate-400 font-bold">이름</span>
+                    <input type="text" class="text-center font-bold text-slate-800 border-none focus:ring-0 bg-transparent text-lg focus:placeholder-transparent" placeholder="성명 입력">
+                </div>
+            </div>
+        </div>
+
+        <div class="no-print bg-blue-50 border border-blue-200 rounded-xl p-4 mb-8 text-sm text-blue-800 flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div>
+                <strong class="font-bold">🖥️ 자기주도 학습 꿀팁:</strong>
+                <ul class="list-disc list-inside mt-1 space-y-1">
+                    <li>단어 정리 표의 <span class="bg-slate-200 px-1 rounded font-semibold text-slate-700">흐린 단어</span>를 클릭하면 단어의 한글 뜻이 나타납니다.</li>
+                    <li>대본 왼쪽 각 문장의 ▶️ 아이콘을 누르면 문장별 오디오 발음을 직접 들을 수 있습니다.</li>
+                    <li>빈칸(Blanks)을 마우스로 클릭하여 타이핑하거나 우측 상단 <strong>인쇄용지 출력</strong>을 통해 실제 시험지처럼 종이 학습지로 풀어보세요.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==================== QUESTION 5 ==================== -->
+        <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 mb-8 print-page-break">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="bg-red-100 text-red-700 font-extrabold text-sm px-3 py-1 rounded-full">공동 3위</span>
+                    <h3 class="text-lg font-bold text-slate-900">05번 문항</h3>
+                </div>
+                <div class="no-print">
+                    <button onclick="readEntireScript('script-5')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all">
+                        🔊 전체 대본 듣기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 단어 정리 (5개) -->
+            <div class="mb-6">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">📋 핵심 어휘 정리</h4>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">performance</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">공연</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">stage</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">무대</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">quit</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">그만두다</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">movements</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">동작, 움직임</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">improved</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">향상된, 개선된</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문제 보여주기 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                <div class="font-bold text-slate-900 mb-3">5. 대화를 듣고, 여자의 심정으로 가장 적절한 것을 고르시오.</div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q5-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>① proud</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q5-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>② angry</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q5-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>③ fearful</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q5-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>④ nervous</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q5-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>⑤ jealous</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 대본 & 주요 표현 (2단 칼럼) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 border-t border-slate-100 pt-6">
+                <!-- 대본 (Left Column) -->
+                <div id="script-5" class="md:col-span-7 space-y-4">
+                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">🎙️ Script & Dictation</h5>
+                    
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Jake, you did a wonderful job today!')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">W:</strong> Jake, you did a wonderful job today!</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Thanks for coming to my performance, Aunt Nancy.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">M:</strong> Thanks for coming to my 
+                            <input type="text" data-ans="performance" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-32" placeholder="빈칸 입력">, Aunt Nancy.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('You were amazing! You must have worked hard to be so good on stage!')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">W:</strong> You were amazing! You must have worked hard to be so good on 
+                            <input type="text" data-ans="stage" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-24" placeholder="빈칸 입력">!
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Yes. In the beginning, I wanted to quit because I kept making mistakes.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">M:</strong> Yes. In the beginning, I wanted to 
+                            <input type="text" data-ans="quit" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-20" placeholder="빈칸 입력"> because I kept making mistakes.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('But you didn\'t give up.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">W:</strong> But you didn't give up.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('No. I practiced every day, even when I was very tired.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">M:</strong> No. I practiced every day, even when I was very tired.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Your movements were much smoother than before.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">W:</strong> Your 
+                            <input type="text" data-ans="movements" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력"> were much smoother than before.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Thank you for praising me.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">M:</strong> Thank you for praising me.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('It\'s great to see how much you\'ve improved.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">W:</strong> It's great to see how much you've 
+                            <input type="text" data-ans="improved" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력">.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 주요 표현 정리 (Right Column) -->
+                <div class="md:col-span-5 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 space-y-4">
+                    <h5 class="text-xs font-bold text-indigo-500 uppercase tracking-wider">💡 Key Expressions & Grammar</h5>
+                    
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">1. must have + p.p.</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~했음에 틀림없다'</strong>라는 뜻으로 과거 사실에 대한 확실한 긍정적 추측을 표현합니다.</div>
+                        <div class="text-xs text-blue-600 mt-0.5">ex) You must have worked hard... (열심히 노력했음에 틀림없다.)</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">2. keep + -ing</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'계속해서 ~하다'</strong>라는 표현으로, 행동의 지속을 나타냅니다.</div>
+                        <div class="text-xs text-blue-600 mt-0.5">ex) I kept making mistakes. (나는 계속해서 실수를 저질렀다.)</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">3. much + 비교급</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">비교급 형용사(smoother) 앞에 쓰여 <strong>'훨씬'</strong>이라는 의미로 비교급을 강조합니다. (very는 비교급 강조 불가!)</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">4. 간접의문문 (의문사+주어+동사)</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">how much(의문사) + you(주어) + 've improved(동사) 순서로 문장의 목적어 역할을 수행합니다.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUESTION 15 ==================== -->
+        <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 mb-8 print-page-break">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="bg-red-100 text-red-700 font-extrabold text-sm px-3 py-1 rounded-full">공동 3위</span>
+                    <h3 class="text-lg font-bold text-slate-900">15번 문항</h3>
+                </div>
+                <div class="no-print">
+                    <button onclick="readEntireScript('script-15')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all">
+                        🔊 전체 대본 듣기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 단어 정리 (5개) -->
+            <div class="mb-6">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">📋 핵심 어휘 정리</h4>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">announcement</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">안내 방송, 공고</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">explain</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">설명하다</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">missing-item form</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">분실물 신고서</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">describe</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">설명하다, 묘사하다</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">staff</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">직원</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문제 보여주기 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                <div class="font-bold text-slate-900 mb-3">15. 다음을 듣고, 방송의 목적으로 가장 적절한 것을 고르시오.</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q15-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>① 분실물 센터 위치를 알리려고</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q15-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>② 분실물 센터 직원을 소개하려고</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q15-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>③ 분실물 찾는 방법을 안내하려고</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q15-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>④ 소지품 분실 방지를 당부하려고</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q15-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>⑤ 분실물 센터 이용 시간 변경을 공지하려고</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 대본 & 주요 표현 (2단 칼럼) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 border-t border-slate-100 pt-6">
+                <!-- 대본 (Left Column) -->
+                <div id="script-15" class="md:col-span-7 space-y-4">
+                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">🎙️ Script & Dictation</h5>
+                    
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Attention, students! This is an announcement from the Lost and Found Center.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">M:</strong> Attention, students! This is an 
+                            <input type="text" data-ans="announcement" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-36" placeholder="빈칸 입력"> from the Lost and Found Center.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('We\'d like to explain how to get your lost items back.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            We'd like to 
+                            <input type="text" data-ans="explain" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-24" placeholder="빈칸 입력"> how to get your lost items back.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Please visit our center and pick up a missing-item form.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            Please visit our center and pick up a 
+                            <input type="text" data-ans="missing-item form" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-40" placeholder="빈칸 입력">.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Then, describe your lost item on the form and give it to the staff.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            Then, 
+                            <input type="text" data-ans="describe" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-24" placeholder="빈칸 입력"> your lost item on the form and give it to the 
+                            <input type="text" data-ans="staff" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-20" placeholder="빈칸 입력">.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('If your item was found, our staff member will return it to you.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">If your item was found, our staff member will return it to you.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('The Lost and Found Center is open from 9 a.m. to 4 p.m. Thank you.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">The Lost and Found Center is open from 9 a.m. to 4 p.m. Thank you.</p>
+                    </div>
+                </div>
+
+                <!-- 주요 표현 정리 (Right Column) -->
+                <div class="md:col-span-5 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 space-y-4">
+                    <h5 class="text-xs font-bold text-indigo-500 uppercase tracking-wider">💡 Key Expressions & Grammar</h5>
+                    
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">1. would like to + 동사원형</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~하고 싶다'</strong>라는 뜻으로, want to의 격식 있는 정중한 표현입니다.</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">2. how to + 동사원형</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~하는 방법'</strong>으로 번역합니다.</div>
+                        <div class="text-xs text-blue-600 mt-0.5">ex) how to get your lost items back (잃어버린 물건을 돌려받는 방법)</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">3. pick up</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">여기서는 <strong>'가져오다/수령하다'</strong>라는 의미로 쓰였으며, 집어 들다, 차에 태우다 등 상황에 따라 다양한 뜻으로 해석됩니다.</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">4. open from A to B</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'A시부터 B시까지 영업하는(열려 있는)'</strong>의 표현입니다.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUESTION 16 ==================== -->
+        <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 mb-8 print-page-break">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="bg-red-500 text-white font-extrabold text-sm px-3 py-1 rounded-full">1위 (최다오답)</span>
+                    <h3 class="text-lg font-bold text-slate-900">16번 문항</h3>
+                </div>
+                <div class="no-print">
+                    <button onclick="readEntireScript('script-16')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all">
+                        🔊 전체 대본 듣기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 단어 정리 (5개) -->
+            <div class="mb-6">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">📋 핵심 어휘 정리</h4>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">order</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">주문하다</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">delivery app</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">배달 애플리케이션</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">recommend</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">추천하다</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">milkshake</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">밀크셰이크</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">discount</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">할인</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문제 보여주기 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                <div class="font-bold text-slate-900 mb-3">16. 대화를 듣고, 남자가 지불할 금액을 고르시오.</div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q16-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>① $8</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q16-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>② $9</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q16-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>③ $10 (정답)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q16-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>④ $11</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q16-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>⑤ $12</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 대본 & 주요 표현 (2단 칼럼) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 border-t border-slate-100 pt-6">
+                <!-- 대본 (Left Column) -->
+                <div id="script-16" class="md:col-span-7 space-y-4">
+                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">🎙️ Script & Dictation</h5>
+                    
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Jacob, let\'s get some drinks.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">W:</strong> Jacob, let's get some drinks.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Sounds good. Let\'s order through a delivery app. I\'ll pay.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">M:</strong> Sounds good. Let's 
+                            <input type="text" data-ans="order" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-24" placeholder="빈칸 입력"> through a 
+                            <input type="text" data-ans="delivery app" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-32" placeholder="빈칸 입력">. I'll pay.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Thanks! Can we order from Sunny Cafe?')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">W:</strong> Thanks! Can we order from Sunny Café?</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Okay. What drinks would you recommend?')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">M:</strong> Okay. What drinks would you 
+                            <input type="text" data-ans="recommend" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력">?
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Their iced tea is really popular and costs 5 dollars. Their milkshake is very good, too. It costs 6 dollars.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">W:</strong> Their iced tea is really popular and costs 5 dollars. Their 
+                            <input type="text" data-ans="milkshake" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력"> is very good, too. It costs 6 dollars.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('I\'ll order a milkshake.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">M:</strong> I'll order a milkshake.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('I\'ll have the same drink. Are there any coupons?')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">W:</strong> I'll have the same drink. Are there any coupons?</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Yes, there\'s a coupon for a two-dollar discount from the total for all app orders. I\'ll order the drinks and use the coupon.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">M:</strong> Yes, there's a coupon for a two-dollar 
+                            <input type="text" data-ans="discount" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력"> from the total for all app orders. I'll order the drinks and use the coupon.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 주요 표현 정리 (Right Column) -->
+                <div class="md:col-span-5 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 space-y-4">
+                    <h5 class="text-xs font-bold text-indigo-500 uppercase tracking-wider">💡 Key Expressions & Grammar</h5>
+                    
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">1. Let's + 동사원형</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~하자'</strong>라는 청유형 표현입니다.</div>
+                    </div>
+
+                    <div class="text-sm text-red-600 bg-red-50 p-3 rounded-lg border border-red-100">
+                        <div class="font-black text-slate-900">🚨 금액 계산 로직 설계 (매우 중요)</div>
+                        <ul class="list-disc list-inside mt-2 space-y-1 text-slate-700 text-xs">
+                            <li>남자의 주문: <strong>Milkshake 1잔 ($6)</strong></li>
+                            <li>여자의 주문: Same drink = <strong>Milkshake 1잔 ($6)</strong></li>
+                            <li>음료 가격 소계: $6 + $6 = <strong>$12</strong></li>
+                            <li>쿠폰 혜택: 전 주문 대상 <strong>$2 할인</strong> 적용</li>
+                            <li>최종 결제 금액: $12 - $2 = <strong class="text-red-600 text-sm">$10</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">2. two-dollar discount</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">숫자와 단위명사가 하이픈(-)으로 연결되어 뒤의 명사(discount)를 꾸며주는 형용사 역할을 할 때, 단위명사는 반드시 단수형(dollar)을 써야 합니다. (two-dollars(X))</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUESTION 19 ==================== -->
+        <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 mb-8 print-page-break">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="bg-red-100 text-red-700 font-extrabold text-sm px-3 py-1 rounded-full">5위</span>
+                    <h3 class="text-lg font-bold text-slate-900">19번 문항</h3>
+                </div>
+                <div class="no-print">
+                    <button onclick="readEntireScript('script-19')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all">
+                        🔊 전체 대본 듣기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 단어 정리 (5개) -->
+            <div class="mb-6">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">📋 핵심 어휘 정리</h4>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">free time</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">여가 시간, 자유 시간</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">lately</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">최근에</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">interested</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">관심 있는</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">hobby</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">취미</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">write music</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">작곡하다</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문제 보여주기 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                <div class="font-bold text-slate-900 mb-3">19. 대화를 듣고, 여자의 마지막 말에 대한 남자의 응답으로 가장 적절한 것을 고르시오.</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q19-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>① Absolutely! That sounds really fun.</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q19-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>② Right. Music class can develop your emotions.</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q19-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>③ Thanks. I'd like to watch a video about musicians.</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q19-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>④ Definitely. You'll win the next hip-hop competition.</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q19-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>⑤ No worries. I know how to fix my musical instrument.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 대본 & 주요 표현 (2단 칼럼) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 border-t border-slate-100 pt-6">
+                <!-- 대본 (Left Column) -->
+                <div id="script-19" class="md:col-span-7 space-y-4">
+                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">🎙️ Script & Dictation</h5>
+                    
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Hey, Ryan. What do you usually do in your free time?')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">W:</strong> Hey, Ryan. What do you usually do in your 
+                            <input type="text" data-ans="free time" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력">?
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('I mostly listen to music or watch concert videos. What about you?')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">M:</strong> I mostly listen to music or watch concert videos. What about you?</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Lately, I\'m interested in making music as a hobby.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">W:</strong> 
+                            <input type="text" data-ans="lately" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-20" placeholder="빈칸 입력">, I'm 
+                            <input type="text" data-ans="interested" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-24" placeholder="빈칸 입력"> in making music as a 
+                            <input type="text" data-ans="hobby" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-20" placeholder="빈칸 입력">.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Really? What kind of music are you into?')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">M:</strong> Really? What kind of music are you into?</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Hip-hop. I enjoy writing songs and playing with different beats.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">W:</strong> Hip-hop. I enjoy writing songs and playing with different beats.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('I like hip-hop, too. I\'ve always wanted to write music.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">M:</strong> I like hip-hop, too. I've always wanted to 
+                            <input type="text" data-ans="write music" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-32" placeholder="빈칸 입력">.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Great! We should try to make music together sometime.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed"><strong class="text-slate-900">W:</strong> Great! We should try to make music together sometime.</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm border-t border-dashed border-slate-200 pt-3">
+                        <strong class="text-slate-900 shrink-0">M (정답):</strong>
+                        <p class="text-blue-600 font-bold bg-blue-50/50 px-3 py-1.5 rounded-lg w-full">① Absolutely! That sounds really fun. (물론이지! 정말 재미있겠다.)</p>
+                    </div>
+                </div>
+
+                <!-- 주요 표현 정리 (Right Column) -->
+                <div class="md:col-span-5 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 space-y-4">
+                    <h5 class="text-xs font-bold text-indigo-500 uppercase tracking-wider">💡 Key Expressions & Grammar</h5>
+                    
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">1. be interested in + 명사/동명사</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~에 관심이 있다'</strong>라는 기초 핵심 수어입니다. 전치사 in의 목적어로 동명사(making)가 쓰인 것을 확인하세요.</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">2. be into + 명사</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~에 푹 빠져있다, 아주 좋아하다'</strong>라는 대화체 표현입니다.</div>
+                        <div class="text-xs text-blue-600 mt-0.5">ex) What kind of music are you into? (너 어떤 종류의 음악에 빠져 있니?)</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">3. enjoy + 동명사(-ing)</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">동사 enjoy는 <strong>동명사(writing)만을 목적어</strong>로 가지는 대표적인 3형식 타동사입니다. (to write(X))</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">4. 현재완료 (have + p.p.)</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">I've always wanted to... : 과거부터 지금까지 <strong>'늘 작곡하고 싶어 해왔다'</strong>라는 지속적 소망을 나타냅니다.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUESTION 20 ==================== -->
+        <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 mb-8 print-page-break">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="bg-red-100 text-red-700 font-extrabold text-sm px-3 py-1 rounded-full">2위</span>
+                    <h3 class="text-lg font-bold text-slate-900">20번 문항</h3>
+                </div>
+                <div class="no-print">
+                    <button onclick="readEntireScript('script-20')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all">
+                        🔊 전체 대본 듣기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 단어 정리 (5개) -->
+            <div class="mb-6">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">📋 핵심 어휘 정리</h4>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">finished</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">끝마쳤다</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">literature</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">문학</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">characters</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">등장인물</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">classmate</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">학급 친구</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                        <div class="text-sm font-bold text-slate-800">main idea</div>
+                        <div onclick="toggleBlur(this)" class="blur-text text-xs text-blue-600 font-medium mt-1">주제, 요지</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문제 보여주기 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                <div class="font-bold text-slate-900 mb-3">20. 다음 상황 설명을 듣고, Amy가 Minho에게 할 말로 가장 적절한 것을 고르시오.</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q20-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>① which book would you recommend for me to read?</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q20-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>② I'd like to know whether you enjoy your literature class.</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q20-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>③ I'm not sure when the books I reserved will be delivered.</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q20-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>④ can you help me to figure out the main idea of the book? (정답)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="q20-ans" class="text-blue-600 focus:ring-blue-500">
+                        <span>⑤ I forgot to bring my notebook today. May I borrow yours?</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 대본 & 주요 표현 (2단 칼럼) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 border-t border-slate-100 pt-6">
+                <!-- 대본 (Left Column) -->
+                <div id="script-20" class="md:col-span-7 space-y-4">
+                    <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">🎙️ Script & Dictation</h5>
+                    
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('Amy recently finished reading a novel for her literature class.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            <strong class="text-slate-900">W:</strong> Amy recently 
+                            <input type="text" data-ans="finished" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-24" placeholder="빈칸 입력"> reading a novel for her 
+                            <input type="text" data-ans="literature" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-24" placeholder="빈칸 입력"> class.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('She found the characters interesting, but she felt like it was difficult to understand what the story is mainly about.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            She found the 
+                            <input type="text" data-ans="characters" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력"> interesting, but she felt like it was difficult to understand what the story is mainly about.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('She heard that her classmate, Minho, had read the same book several times, and it\'s his favorite book.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            She heard that her 
+                            <input type="text" data-ans="classmate" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력">, Minho, had read the same book several times, and it's his favorite book.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('So, Amy wants to ask Minho to help her understand the main idea of the book.')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">
+                            So, Amy wants to ask Minho to help her understand the 
+                            <input type="text" data-ans="main idea" class="blank-input border-b-2 border-slate-300 focus:border-blue-500 focus:outline-none px-2 py-0.5 text-center text-blue-600 font-semibold w-28" placeholder="빈칸 입력"> of the book.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm">
+                        <button onclick="speakText('In this situation, what would Amy most likely say to Minho?')" class="no-print text-slate-400 hover:text-blue-600 mt-0.5 shrink-0">▶️</button>
+                        <p class="leading-relaxed">In this situation, what would Amy most likely say to Minho?</p>
+                    </div>
+
+                    <div class="flex gap-2 items-start text-sm border-t border-dashed border-slate-200 pt-3">
+                        <strong class="text-slate-900 shrink-0">Amy: Minho,</strong>
+                        <p class="text-blue-600 font-bold bg-blue-50/50 px-3 py-1.5 rounded-lg w-full">④ can you help me to figure out the main idea of the book?</p>
+                    </div>
+                </div>
+
+                <!-- 주요 표현 정리 (Right Column) -->
+                <div class="md:col-span-5 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 space-y-4">
+                    <h5 class="text-xs font-bold text-indigo-500 uppercase tracking-wider">💡 Key Expressions & Grammar</h5>
+                    
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">1. find + 목적어 + 형용사 (5형식)</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">목적어가 ~하다는 사실을 알게 되다(생각하다)로 가치 판단을 표현합니다.</div>
+                        <div class="text-xs text-blue-600 mt-0.5">ex) found the characters interesting (그 등장인물들이 흥미롭다고 생각했다.)</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">2. ask + 목적어 + to부정사 (5형식)</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed">목적어(Minho)에게 to부정사(to help) 행동을 요청한다는 구조입니다. 아주 자주 출제되는 필수 구문입니다.</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">3. be likely to + 동사원형</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~할 가능성이 높다, ~하기 쉽다'</strong>라는 숙어적 구문입니다.</div>
+                    </div>
+
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-900">4. figure out</div>
+                        <div class="text-slate-600 mt-1 leading-relaxed"><strong>'~을 이해하다, 알아내다, 파악하다'</strong>라는 구동사입니다.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer / Screen Info -->
+    <footer class="no-print border-t border-slate-200 bg-white py-8 text-center text-slate-400 text-xs">
+        <p>© 2026 덕원중학교 영어과 수행평가 완벽 대비 교재 - 김은정 선생님 검수</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let currentSpeed = 1.0;
+
+        // 발음 속도 조절
+        function changeSpeed(speed) {
+            currentSpeed = speed;
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
+            });
+            event.target.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
+        }
+
+        // 특정 문장 읽어주기 (TTS)
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // 이전에 재생 중이던 음성 중지
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = currentSpeed;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('이 브라우저는 음성 지원(TTS) 기능을 지원하지 않습니다.');
+            }
+        }
+
+        // 전체 스크립트 순차적으로 읽어주기
+        function readEntireScript(containerId) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const container = document.getElementById(containerId);
+            const paragraphTexts = [];
+            
+            // 대본 내에 존재하는 대화 문장 추출
+            container.querySelectorAll('p').forEach(p => {
+                // input 필드가 포함된 텍스트 처리를 위해 value 반영하여 문장 조합
+                let phrase = "";
+                p.childNodes.forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        phrase += node.textContent;
+                    } else if (node.tagName === 'INPUT') {
+                        phrase += (node.value || node.getAttribute('data-ans'));
+                    }
+                });
+                phrase = phrase.replace(/W:|M:|Amy: Minho,/g, "").trim();
+                paragraphTexts.push(phrase);
+            });
+
+            let index = 0;
+            function speakNext() {
+                if (index < paragraphTexts.length) {
+                    const utterance = new SpeechSynthesisUtterance(paragraphTexts[index]);
+                    utterance.lang = 'en-US';
+                    utterance.rate = currentSpeed;
+                    utterance.onend = () => {
+                        index++;
+                        speakNext();
+                    };
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+            speakNext();
+        }
+
+        // 단어 뜻 토글 (흐림 처리 해제)
+        function toggleBlur(element) {
+            element.classList.toggle('reveal-text');
+        }
+
+        // 빈칸 채우기 정답 체크
+        function checkAllAnswers() {
+            let correctCount = 0;
+            let totalInputs = 0;
+            const inputs = document.querySelectorAll('.blank-input');
+
+            inputs.forEach(input => {
+                totalInputs++;
+                const userAns = input.value.trim().toLowerCase();
+                const correctAns = input.getAttribute('data-ans').trim().toLowerCase();
+
+                if (userAns === correctAns) {
+                    correctCount++;
+                    input.classList.remove('border-slate-300', 'border-red-500', 'text-red-600');
+                    input.classList.add('border-green-500', 'text-green-600', 'bg-green-50');
+                } else {
+                    input.classList.remove('border-slate-300', 'border-green-500', 'text-green-600');
+                    input.classList.add('border-red-500', 'text-red-600', 'bg-red-50');
+                    input.placeholder = correctAns; // 틀리면 정답 힌트 보여주기
+                }
+            });
+
+            // 임시 피드백 메시지 생성
+            showToast(`체크 완료: 총 ${totalInputs}개의 빈칸 중 ${correctCount}개 맞추셨습니다!`);
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById('toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast';
+                toast.className = 'fixed bottom-5 right-5 bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-2xl z-50 transition-all duration-300 transform translate-y-2 opacity-0';
+                document.body.appendChild(toast);
+            }
+            toast.innerText = message;
+            toast.classList.remove('translate-y-2', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
